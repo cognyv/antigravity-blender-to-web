@@ -54,8 +54,7 @@
       "focus": { "nodes": ["gltf_compressor", "proof_gate", "heavy_glb", "light_glb", "nozzle_glb"], "area": "left" },
       "trace": { "edges": ["comp-proof", "proof-heavy", "proof-light", "proof-noz"], "action": "parallel" },
       "metrics": [
-        { "node": "gltf_compressor", "label": "Draw Calls", "before": "254 objs", "after": "9 draw calls", "tone": "accent" },
-        { "node": "proof_gate", "label": "Desktop Bundle", "before": "601K tris", "after": "19.2 MB", "tone": "neutral" }
+        { "node": "proof_gate", "label": "Desktop GLB", "before": "254 objs", "after": "9 dc · 19.2 MB", "tone": "accent" }
       ],
       "detail": {
         "nodes": ["gltf_compressor"],

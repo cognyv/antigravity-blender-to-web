@@ -753,30 +753,28 @@ svg{font-family:'JetBrains Mono', system-ui, -apple-system, 'Segoe UI', 'PingFan
 #story-token-4-2{offset-path:path("M 547.6 472 L 547.6 464 Q 547.6 456 555.6 456 L 856 456 Q 864 456 864 464 L 864 472");offset-rotate:0deg}
 #story-measure-flow-glb_cutter-0-before{opacity:0!important}
 #story-measure-flow-glb_cutter-0-after{opacity:1!important}
-#story-measure-flow-gltf_compressor-1-before{opacity:0!important}
-#story-measure-flow-gltf_compressor-1-after{opacity:1!important}
-#story-measure-flow-proof_gate-2-before{opacity:0!important}
-#story-measure-flow-proof_gate-2-after{opacity:1!important}
+#story-measure-flow-proof_gate-1-before{opacity:0!important}
+#story-measure-flow-proof_gate-1-after{opacity:1!important}
 #view-arch{opacity:0!important}
 #view-flow{opacity:0!important}
 #view-run{opacity:1!important}
-#camera-flow{transform:translate(-221.382px,147.635px) scale(0.66930)!important}
+#camera-flow{transform:translate(-327.088px,120.439px) scale(0.77193)!important}
 #camera-run{transform:translate(-208.147px,64.056px) scale(0.72084)!important}
 #story-shared-t0-blender_source-old-subtitle-0{opacity:0!important}
 #story-shared-t0-sub-blender_source{opacity:1!important}
-#story-shared-t0-blender_source{transform:translate(-368.927px,273.835px) scale(0.52057)!important;opacity:0!important}
+#story-shared-t0-blender_source{transform:translate(-497.255px,265.990px) scale(0.60039)!important;opacity:0!important}
 #story-shared-t0-glb_cutter-old-subtitle-0{opacity:0!important}
 #story-shared-t0-sub-glb_cutter{opacity:1!important}
-#story-shared-t0-glb_cutter{transform:translate(-87.487px,133.368px) scale(0.49317)!important;opacity:0!important}
+#story-shared-t0-glb_cutter{transform:translate(-172.661px,103.984px) scale(0.56879)!important;opacity:0!important}
 #story-shared-t0-nozzle_exporter-old-subtitle-0{opacity:0!important}
 #story-shared-t0-sub-nozzle_exporter{opacity:1!important}
-#story-shared-t0-nozzle_exporter{transform:translate(-208.528px,208.301px) scale(0.48053)!important;opacity:0!important}
+#story-shared-t0-nozzle_exporter{transform:translate(-312.263px,190.407px) scale(0.55421)!important;opacity:0!important}
 #story-shared-t0-gltf_compressor-old-subtitle-0{opacity:0!important}
 #story-shared-t0-sub-gltf_compressor{opacity:1!important}
-#story-shared-t0-gltf_compressor{transform:translate(-46.212px,223.546px) scale(0.43583)!important;opacity:0!important}
+#story-shared-t0-gltf_compressor{transform:translate(-125.058px,207.990px) scale(0.50265)!important;opacity:0!important}
 #story-shared-t0-proof_gate-old-subtitle-0{opacity:0!important}
 #story-shared-t0-sub-proof_gate{opacity:1!important}
-#story-shared-t0-proof_gate{transform:translate(-11.255px,226.191px) scale(0.42489)!important;opacity:0!important}
+#story-shared-t0-proof_gate{transform:translate(-84.741px,211.041px) scale(0.49005)!important;opacity:0!important}
 #story-shared-t1-heavy_glb-old-label-0{opacity:0!important}
 #story-shared-t1-label-heavy_glb{opacity:1!important}
 #story-shared-t1-heavy_glb-old-subtitle-0{opacity:0!important}
@@ -1086,7 +1084,7 @@ svg{font-family:'JetBrains Mono', system-ui, -apple-system, 'Segoe UI', 'PingFan
             <text x="650" y="738" class="t-muted" font-size="10" font-weight="500">External</text>
           </g>
         </g>
-      </svg><g data-story-tokens=""><circle id="story-token-0-0" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/><circle id="story-token-0-1" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/><circle id="story-token-0-2" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/><circle id="story-token-0-3" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/><circle id="story-token-0-4" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/></g></g></g><g id="view-flow" class="view-stage" data-native-key="native-dark-flow" style="opacity:0"><g id="camera-flow" style="transform:translate(7.921px,164.367px) scale(0.66930);transform-origin:0 0"><svg viewBox="0 0 1068 512" data-reader-fit="intrinsic-height" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="stream" xmlns="http://www.w3.org/2000/svg" width="1068" height="512" data-theme="dark" data-archify-bake="static" x="0" y="0">
+      </svg><g data-story-tokens=""><circle id="story-token-0-0" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/><circle id="story-token-0-1" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/><circle id="story-token-0-2" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/><circle id="story-token-0-3" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/><circle id="story-token-0-4" data-story-token="" cx="0" cy="0" r="5" fill="#34d399" stroke="#020617" stroke-width="2" style="opacity:0"/></g></g></g><g id="view-flow" class="view-stage" data-native-key="native-dark-flow" style="opacity:0"><g id="camera-flow" style="transform:translate(4.842px,164.439px) scale(0.77193);transform-origin:0 0"><svg viewBox="0 0 1068 512" data-reader-fit="intrinsic-height" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="stream" xmlns="http://www.w3.org/2000/svg" width="1068" height="512" data-theme="dark" data-archify-bake="static" x="0" y="0">
         <title id="native-dark-flow-archify-diagram-title">Heavy-Model Cut-Down, Bake &amp; Compression Dataflow</title>
         <desc id="native-dark-flow-archify-diagram-description">A data-flow diagram generated by Archify.</desc>
         
@@ -1188,7 +1186,7 @@ svg{font-family:'JetBrains Mono', system-ui, -apple-system, 'Segoe UI', 'PingFan
           <text data-node-label="" data-detail-anchor="" x="530" y="273" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Meshopt + WebP</text>
           <text data-detail="context" x="530" y="284" class="t-muted" font-size="7" text-anchor="middle">dedup + quantize</text>
         <text data-detail="fine" x="530" y="294.1" class="t-messagebus" font-size="7" text-anchor="middle">gltf_tools.mjs</text>
-        <g id="story-measure-flow-gltf_compressor-1-before" data-story-metric=""><text x="530" y="324" font-size="11" fill="#94a3b8" font-weight="500" text-anchor="middle">Draw Calls</text><text x="530" y="348" font-size="20" fill="#ffffff" font-weight="600" text-anchor="middle">254 objs</text></g><g id="story-measure-flow-gltf_compressor-1-after" data-story-metric="" style="opacity:0"><text x="530" y="324" font-size="11" fill="#94a3b8" font-weight="500" text-anchor="middle">Draw Calls</text><text x="530" y="348" font-size="20" fill="#34d399" font-weight="650" text-anchor="middle">254 objs → 9 draw calls</text></g></g>
+        </g>
 
         <g id="native-dark-flow-node-proof_gate" data-node-id="proof_gate" data-node-label="Fresh-Import Gate" tabindex="0" role="button" aria-label="Focus Fresh-Import Gate, budget &lt;= +5%, _PARTCOLOR, 04 / Verify" aria-pressed="false" data-node-kind="security" data-node-sublabel="budget &lt;= +5%, _PARTCOLOR" data-node-tag="proof.py" data-node-context="04 / Verify">
           <title>Fresh-Import Gate · budget &lt;= +5%, _PARTCOLOR · 04 / Verify · proof.py</title>
@@ -1201,7 +1199,7 @@ svg{font-family:'JetBrains Mono', system-ui, -apple-system, 'Segoe UI', 'PingFan
           <text data-node-label="" data-detail-anchor="" x="745" y="273" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Fresh-Import Gate</text>
           <text data-detail="context" x="745" y="284" class="t-muted" font-size="7" text-anchor="middle">budget &lt;= +5%, _PARTCOLOR</text>
         <text data-detail="fine" x="745" y="294.1" class="t-security" font-size="7" text-anchor="middle">proof.py</text>
-        <g id="story-measure-flow-proof_gate-2-before" data-story-metric=""><text x="745" y="324" font-size="11" fill="#94a3b8" font-weight="500" text-anchor="middle">Desktop Bundle</text><text x="745" y="348" font-size="20" fill="#ffffff" font-weight="600" text-anchor="middle">601K tris</text></g><g id="story-measure-flow-proof_gate-2-after" data-story-metric="" style="opacity:0"><text x="745" y="324" font-size="11" fill="#94a3b8" font-weight="500" text-anchor="middle">Desktop Bundle</text><text x="745" y="348" font-size="20" fill="#ffffff" font-weight="650" text-anchor="middle">601K tris → 19.2 MB</text></g></g>
+        <g id="story-measure-flow-proof_gate-1-before" data-story-metric=""><text x="745" y="324" font-size="11" fill="#94a3b8" font-weight="500" text-anchor="middle">Desktop GLB</text><text x="745" y="348" font-size="20" fill="#ffffff" font-weight="600" text-anchor="middle">254 objs</text></g><g id="story-measure-flow-proof_gate-1-after" data-story-metric="" style="opacity:0"><text x="745" y="324" font-size="11" fill="#94a3b8" font-weight="500" text-anchor="middle">Desktop GLB</text><text x="745" y="348" font-size="20" fill="#34d399" font-weight="650" text-anchor="middle">254 objs → 9 dc · 19.2 MB</text></g></g>
 
         <g id="native-dark-flow-node-heavy_glb" data-node-id="heavy_glb" data-node-label="heavy.glb" tabindex="0" role="button" aria-label="Focus heavy.glb, 419K tris, 9 dc, 19.2 MB, 05 / Shipped" aria-pressed="false" data-node-kind="database" data-node-sublabel="419K tris, 9 dc, 19.2 MB" data-node-tag="desktop" data-node-context="05 / Shipped">
           <title>heavy.glb · 419K tris, 9 dc, 19.2 MB · 05 / Shipped · desktop</title>
@@ -1559,7 +1557,7 @@ svg{font-family:'JetBrains Mono', system-ui, -apple-system, 'Segoe UI', 'PingFan
           <text data-node-label="" data-detail-anchor="" x="679" y="240" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Fresh-Import Proof</text>
         <text data-detail="context" x="679" y="256" class="t-muted" font-size="10.5" text-anchor="middle" id="story-shared-t0-proof_gate-old-subtitle-0">proof.py</text>
         <text data-detail="fine" x="679" y="270" class="t-security" font-size="7" text-anchor="middle">stats + compare</text>
-        <text x="679" y="256" font-size="10.5" fill="#94a3b8" font-weight="400" id="story-shared-t0-sub-proof_gate" text-anchor="middle" style="opacity:0">budget &lt;= +5%, _PARTCOLOR</text></g></g></g><g data-native-key="native-dark-flow"><g id="story-shared-t1-heavy_glb" class="story-shared-layer" style="opacity:0;transform:translate(7.921px,164.367px) scale(0.66930);transform-origin:0 0"><g id="story-shared-t1-heavy_glb-native-dark-flow-node-heavy_glb" data-node-id="heavy_glb" data-node-label="heavy.glb" tabindex="0" role="button" aria-label="Focus heavy.glb, 419K tris, 9 dc, 19.2 MB, 05 / Shipped" aria-pressed="false" data-node-kind="database" data-node-sublabel="419K tris, 9 dc, 19.2 MB" data-node-tag="desktop" data-node-context="05 / Shipped">
+        <text x="679" y="256" font-size="10.5" fill="#94a3b8" font-weight="400" id="story-shared-t0-sub-proof_gate" text-anchor="middle" style="opacity:0">budget &lt;= +5%, _PARTCOLOR</text></g></g></g><g data-native-key="native-dark-flow"><g id="story-shared-t1-heavy_glb" class="story-shared-layer" style="opacity:0;transform:translate(4.842px,164.439px) scale(0.77193);transform-origin:0 0"><g id="story-shared-t1-heavy_glb-native-dark-flow-node-heavy_glb" data-node-id="heavy_glb" data-node-label="heavy.glb" tabindex="0" role="button" aria-label="Focus heavy.glb, 419K tris, 9 dc, 19.2 MB, 05 / Shipped" aria-pressed="false" data-node-kind="database" data-node-sublabel="419K tris, 9 dc, 19.2 MB" data-node-tag="desktop" data-node-context="05 / Shipped">
           <title>heavy.glb · 419K tris, 9 dc, 19.2 MB · 05 / Shipped · desktop</title>
           <rect x="904" y="128" width="112" height="58" rx="6" class="c-mask"/>
           <rect x="904" y="128" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:6" stroke-width="1.5"/>
@@ -1570,7 +1568,7 @@ svg{font-family:'JetBrains Mono', system-ui, -apple-system, 'Segoe UI', 'PingFan
           <text data-node-label="" data-detail-anchor="" x="960" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle" id="story-shared-t1-heavy_glb-old-label-0">heavy.glb</text>
           <text data-detail="context" x="960" y="165" class="t-muted" font-size="7" text-anchor="middle" id="story-shared-t1-heavy_glb-old-subtitle-0">419K tris, 9 dc, 19.2 MB</text>
         <text data-detail="fine" x="960" y="175" class="t-database" font-size="7" text-anchor="middle">desktop</text>
-        <text x="960" y="149" font-size="10" fill="#ffffff" font-weight="600" data-node-label="" id="story-shared-t1-label-heavy_glb" text-anchor="middle" style="opacity:0">Meshopt GLTF Loader</text><text x="960" y="165" font-size="7" fill="#94a3b8" font-weight="400" id="story-shared-t1-sub-heavy_glb" text-anchor="middle" style="opacity:0">heavy.glb 19.2 MB</text></g></g></g><g data-native-key="native-dark-flow"><g id="story-shared-t1-light_glb" class="story-shared-layer" style="opacity:0;transform:translate(7.921px,164.367px) scale(0.66930);transform-origin:0 0"><g id="story-shared-t1-light_glb-native-dark-flow-node-light_glb" data-node-id="light_glb" data-node-label="light.glb" tabindex="0" role="button" aria-label="Focus light.glb, 161K tris, 9 dc, 7.04 MB, 05 / Shipped" aria-pressed="false" data-node-kind="database" data-node-sublabel="161K tris, 9 dc, 7.04 MB" data-node-tag="mobile" data-node-context="05 / Shipped">
+        <text x="960" y="149" font-size="10" fill="#ffffff" font-weight="600" data-node-label="" id="story-shared-t1-label-heavy_glb" text-anchor="middle" style="opacity:0">Meshopt GLTF Loader</text><text x="960" y="165" font-size="7" fill="#94a3b8" font-weight="400" id="story-shared-t1-sub-heavy_glb" text-anchor="middle" style="opacity:0">heavy.glb 19.2 MB</text></g></g></g><g data-native-key="native-dark-flow"><g id="story-shared-t1-light_glb" class="story-shared-layer" style="opacity:0;transform:translate(4.842px,164.439px) scale(0.77193);transform-origin:0 0"><g id="story-shared-t1-light_glb-native-dark-flow-node-light_glb" data-node-id="light_glb" data-node-label="light.glb" tabindex="0" role="button" aria-label="Focus light.glb, 161K tris, 9 dc, 7.04 MB, 05 / Shipped" aria-pressed="false" data-node-kind="database" data-node-sublabel="161K tris, 9 dc, 7.04 MB" data-node-tag="mobile" data-node-context="05 / Shipped">
           <title>light.glb · 161K tris, 9 dc, 7.04 MB · 05 / Shipped · mobile</title>
           <rect x="904" y="242" width="112" height="58" rx="6" class="c-mask"/>
           <rect x="904" y="242" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:7" stroke-width="1.5"/>
