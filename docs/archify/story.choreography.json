@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "kind": "story-choreography",
+  "title": "antigravity-blender-to-web: From 601K-Tri Blender Scene to Interactive WebGL",
+  "caption": "End-to-end cut-down, Meshopt + WebP compression, fresh-import proof, and adaptive Three.js runtime for Aethel-X1.",
+  "preset": "classic",
+  "views": [
+    { "id": "arch", "type": "architecture", "input": "architecture.json", "title": "Pipeline Architecture" },
+    { "id": "flow", "type": "dataflow", "input": "dataflow.json", "title": "Cut-Down & Compression Dataflow" },
+    { "id": "run", "type": "workflow", "input": "workflow.json", "title": "Browser Runtime & Fallback" }
+  ],
+  "steps": [
+    {
+      "view": "arch",
+      "title": "1. Offline Build Pipeline & Showcase",
+      "body": "Blender source sections, 58-bone nozzle rigging, and 48 kHz test-cell audio feed Meshopt compression and fresh-import proof before shipping to Vite + Three.js.",
+      "focus": ["blender_source", "glb_cutter", "gltf_compressor", "proof_gate", "web_runtime"],
+      "trace": {
+        "edges": ["src-to-cutter", "cutter-to-comp", "comp-to-proof", "proof-to-assets", "assets-to-web"],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "flow",
+      "transition": {
+        "from": "arch",
+        "shared": [
+          { "id": "blender_source", "subtitle": "601K tris procedural" },
+          { "id": "glb_cutter", "subtitle": "ray-cull + decimate + AO" },
+          { "id": "nozzle_exporter", "subtitle": "13-frame skinning" },
+          { "id": "gltf_compressor", "subtitle": "dedup + quantize" },
+          { "id": "proof_gate", "subtitle": "budget <= +5%, _PARTCOLOR" }
+        ]
+      },
+      "title": "2. Weighted Decimation & PBR Baking",
+      "body": "build_web_glb.py ray-culls hidden faces, decimates dense hardware to section budgets, bakes Principled PBR + AO into COLOR_0, and tags _PARTCOLOR.",
+      "focus": { "nodes": ["blender_source", "glb_cutter"], "area": "left" },
+      "trace": { "edges": ["src-cut", "cut-comp"], "action": "trace" },
+      "metrics": [
+        { "node": "glb_cutter", "label": "Triangle Budget", "before": "601K tris", "after": "419K tris", "tone": "accent" }
+      ],
+      "detail": {
+        "nodes": ["glb_cutter"],
+        "title": "scripts/build_web_glb.py — Weighted Decimation",
+        "path": "scripts/build_web_glb.py",
+        "lines": [243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 263],
+        "highlight": [246, 263]
+      }
+    },
+    {
+      "view": "flow",
+      "title": "3. Meshopt + WebP Compression & Fresh-Import Proof",
+      "body": "gltf_tools.mjs compresses geometry with Meshopt and textures to WebP, then proof.py re-imports the decoded GLBs into an empty Blender scene.",
+      "focus": { "nodes": ["gltf_compressor", "proof_gate", "heavy_glb", "light_glb", "nozzle_glb"], "area": "left" },
+      "trace": { "edges": ["comp-proof", "proof-heavy", "proof-light", "proof-noz"], "action": "parallel" },
+      "metrics": [
+        { "node": "heavy_glb", "label": "Draw Calls", "before": "raw meshes", "after": "9 draw calls", "tone": "accent" },
+        { "node": "heavy_glb", "label": "Desktop Bundle", "before": "601K tris", "after": "19.2 MB", "tone": "neutral" }
+      ],
+      "detail": {
+        "nodes": ["gltf_compressor"],
+        "title": "scripts/gltf_tools.mjs — WebP + Meshopt",
+        "path": "scripts/gltf_tools.mjs",
+        "lines": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+        "highlight": [23, 24, 26]
+      }
+    },
+    {
+      "view": "run",
+      "transition": {
+        "from": "flow",
+        "shared": [
+          { "id": "heavy_glb", "targetId": "web_runtime", "subtitle": "heavy.glb 19.2 MB" },
+          { "id": "light_glb", "targetId": "phone_fallback", "subtitle": "7.04 MB, 161K tris" }
+        ]
+      },
+      "title": "4. Adaptive Browser Selection & Fallback",
+      "body": "After the 1080p/720p test-cell hero film, main.js inspects hardwareConcurrency and deviceMemory to select heavy.glb (19.2 MB) or light.glb (7.04 MB).",
+      "focus": { "nodes": ["film_hero", "device_gate", "web_runtime", "phone_fallback"], "area": "left" },
+      "trace": { "edges": ["hero-to-gate", "gate-to-heavy", "gate-to-light"], "action": "trace" },
+      "detail": {
+        "nodes": ["device_gate", "web_runtime"],
+        "title": "demo/src/main.js — Device Budget & MeshoptDecoder",
+        "path": "demo/src/main.js",
+        "lines": [290, 291, 292, 293, 303, 304, 305],
+        "highlight": [290, 291, 304]
+      }
+    },
+    {
+      "view": "run",
+      "title": "5. Interactive Modes, 58-Bone Nozzle & 6-Section Teardown",
+      "body": "Users switch between Metal, Parts (_PARTCOLOR), Clay, and Thermal modes, scrub the 58-bone nozzle mixer, and scroll through the 6-section teardown.",
+      "focus": { "nodes": ["view_modes", "nozzle_rig", "teardown_scroll"], "area": "left" },
+      "trace": { "edges": ["heavy-to-modes", "modes-to-nozzle", "modes-to-teardown"], "action": "trace" },
+      "detail": {
+        "nodes": ["nozzle_rig"],
+        "title": "demo/src/main.js — 58-Bone Nozzle AnimationMixer",
+        "path": "demo/src/main.js",
+        "lines": [533, 534, 535, 536, 537, 538, 539, 540, 541, 542],
+        "highlight": [534, 540, 541]
+      }
+    }
+  ]
+}

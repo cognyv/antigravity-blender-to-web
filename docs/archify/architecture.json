@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "antigravity-blender-to-web Pipeline Architecture",
+    "output": "docs/archify/architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cognyv/antigravity-blender-to-web.git",
+      "revision": "ebdf665eec214908362939501851ae34e783c6ec"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "blender_source",
+      "type": "external",
+      "label": "Blender Scene",
+      "sublabel": "601K tris .blend"
+    },
+    {
+      "id": "glb_cutter",
+      "type": "backend",
+      "label": "Web GLB Cutter",
+      "sublabel": "build_web_glb.py",
+      "tag": "bake + decimate",
+      "sources": [
+        { "path": "scripts/build_web_glb.py", "line": 243, "end_line": 265, "label": "weighted decimation" },
+        { "path": "scripts/build_web_glb.py", "line": 691, "end_line": 706, "label": "GLB export" }
+      ]
+    },
+    {
+      "id": "nozzle_exporter",
+      "type": "backend",
+      "label": "Nozzle Skinning",
+      "sublabel": "build_nozzle_anim.py",
+      "tag": "58 bones",
+      "sources": [
+        { "path": "scripts/build_nozzle_anim.py", "line": 72, "end_line": 90, "label": "motion sampling" }
+      ]
+    },
+    {
+      "id": "sound_synth",
+      "type": "backend",
+      "label": "Test-Cell Audio",
+      "sublabel": "make_sound.py",
+      "tag": "48 kHz WAV",
+      "sources": [
+        { "path": "scripts/make_sound.py", "line": 47, "end_line": 90, "label": "audio synthesis" }
+      ]
+    },
+    {
+      "id": "gltf_compressor",
+      "type": "messagebus",
+      "label": "Meshopt + WebP",
+      "sublabel": "gltf_tools.mjs + finish.py",
+      "tag": "9 draw calls",
+      "sources": [
+        { "path": "scripts/gltf_tools.mjs", "line": 19, "end_line": 34, "label": "compress & decode" },
+        { "path": "scripts/finish.py", "line": 84, "end_line": 90, "label": "compress + manifest" }
+      ]
+    },
+    {
+      "id": "proof_gate",
+      "type": "security",
+      "label": "Fresh-Import Proof",
+      "sublabel": "proof.py",
+      "tag": "stats + compare",
+      "sources": [
+        { "path": "scripts/proof.py", "line": 59, "end_line": 83, "label": "fresh GLB import" }
+      ]
+    },
+    {
+      "id": "web_assets",
+      "type": "database",
+      "label": "Shipped Assets",
+      "sublabel": "GLBs + manifest + MP4"
+    },
+    {
+      "id": "web_runtime",
+      "type": "frontend",
+      "label": "Aethel-X1 Showcase",
+      "sublabel": "Vite + Three.js",
+      "tag": "demo/src/main.js",
+      "sources": [
+        { "path": "demo/src/main.js", "line": 290, "end_line": 305, "label": "device budget + loader" },
+        { "path": "demo/src/main.js", "line": 516, "end_line": 546, "label": "nozzle mixer" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Offline Build Pipeline (Blender + Node)",
+      "wraps": ["glb_cutter", "nozzle_exporter", "sound_synth", "gltf_compressor", "proof_gate"]
+    },
+    {
+      "kind": "region",
+      "label": "Browser Showcase (demo/)",
+      "wraps": ["web_assets", "web_runtime"]
+    }
+  ],
+  "connections": [
+    { "id": "src-to-cutter", "from": "blender_source", "to": "glb_cutter", "label": "section cut-down", "variant": "emphasis" },
+    { "id": "src-to-nozzle", "from": "blender_source", "to": "nozzle_exporter", "label": "60_nozzle rig", "variant": "default" },
+    { "id": "src-to-sound", "from": "blender_source", "to": "sound_synth", "label": "shot.json curves", "variant": "dashed" },
+    { "id": "cutter-to-comp", "from": "glb_cutter", "to": "gltf_compressor", "label": "raw GLBs", "variant": "emphasis" },
+    { "id": "nozzle-to-comp", "from": "nozzle_exporter", "to": "gltf_compressor", "label": "skinned GLB", "variant": "default" },
+    { "id": "comp-to-proof", "from": "gltf_compressor", "to": "proof_gate", "label": "decoded GLB", "variant": "security" },
+    { "id": "proof-to-assets", "from": "proof_gate", "to": "web_assets", "label": "verified GLBs", "variant": "emphasis" },
+    { "id": "sound-to-assets", "from": "sound_synth", "to": "web_assets", "label": "48 kHz AAC MP4", "variant": "dashed" },
+    { "id": "assets-to-web", "from": "web_assets", "to": "web_runtime", "label": "Meshopt + MP4", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cut-Down & Skinning",
+      "items": [
+        "build_web_glb.py reduces 601K source tris to 419,695 (heavy) and 161,306 (light)",
+        "build_nozzle_anim.py exports 58-bone skinned 18-petal nozzle actuation"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Compression & Proof",
+      "items": [
+        "gltf_tools.mjs applies Meshopt quantization + WebP texture compression",
+        "proof.py re-imports decoded GLBs into an empty Blender scene to verify counts"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Web Delivery",
+      "items": [
+        "manifest.json supplies exact section bounds, triangle counts, and draw calls",
+        "demo/src/main.js adapts between heavy.glb (19.2 MB) and light.glb (7.04 MB)"
+      ]
+    }
+  ]
+}

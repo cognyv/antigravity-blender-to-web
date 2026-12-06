@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Heavy-Model Cut-Down, Bake & Compression Dataflow",
+    "output": "docs/archify/dataflow.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cognyv/antigravity-blender-to-web.git",
+      "revision": "ebdf665eec214908362939501851ae34e783c6ec"
+    }
+  },
+  "stages": [
+    { "label": "Source" },
+    { "label": "Cut & Bake" },
+    { "label": "Compress" },
+    { "label": "Verify" },
+    { "label": "Shipped" }
+  ],
+  "nodes": [
+    {
+      "id": "blender_source",
+      "type": "external",
+      "label": "Source .blend",
+      "sublabel": "601K tris procedural",
+      "stage": 0,
+      "row": 1,
+      "tag": "read-only"
+    },
+    {
+      "id": "glb_cutter",
+      "type": "backend",
+      "label": "Section Cut & Bake",
+      "sublabel": "ray-cull + decimate + AO",
+      "stage": 1,
+      "row": 0,
+      "tag": "build_web_glb.py",
+      "sources": [
+        { "path": "scripts/build_web_glb.py", "line": 243, "end_line": 265, "label": "weighted decimate" }
+      ]
+    },
+    {
+      "id": "nozzle_exporter",
+      "type": "backend",
+      "label": "58-Bone Nozzle",
+      "sublabel": "13-frame skinning",
+      "stage": 1,
+      "row": 2,
+      "tag": "build_nozzle_anim.py",
+      "sources": [
+        { "path": "scripts/build_nozzle_anim.py", "line": 72, "end_line": 90, "label": "frame sampling" }
+      ]
+    },
+    {
+      "id": "gltf_compressor",
+      "type": "messagebus",
+      "label": "Meshopt + WebP",
+      "sublabel": "dedup + quantize",
+      "stage": 2,
+      "row": 1,
+      "tag": "gltf_tools.mjs",
+      "sources": [
+        { "path": "scripts/gltf_tools.mjs", "line": 19, "end_line": 34, "label": "compress & decode" }
+      ]
+    },
+    {
+      "id": "proof_gate",
+      "type": "security",
+      "label": "Fresh-Import Gate",
+      "sublabel": "budget <= +5%, _PARTCOLOR",
+      "stage": 3,
+      "row": 1,
+      "tag": "proof.py",
+      "sources": [
+        { "path": "scripts/proof.py", "line": 59, "end_line": 83, "label": "fresh import stats" }
+      ]
+    },
+    {
+      "id": "heavy_glb",
+      "type": "database",
+      "label": "heavy.glb",
+      "sublabel": "419K tris, 9 dc, 19.2 MB",
+      "stage": 4,
+      "row": 0,
+      "tag": "desktop"
+    },
+    {
+      "id": "light_glb",
+      "type": "database",
+      "label": "light.glb",
+      "sublabel": "161K tris, 9 dc, 7.04 MB",
+      "stage": 4,
+      "row": 1,
+      "tag": "mobile"
+    },
+    {
+      "id": "nozzle_glb",
+      "type": "database",
+      "label": "nozzle_anim.glb",
+      "sublabel": "58 bones, 4.52 MB",
+      "stage": 4,
+      "row": 2,
+      "tag": "actuation"
+    }
+  ],
+  "flows": [
+    { "id": "src-cut", "from": "blender_source", "to": "glb_cutter", "label": "6 sections", "variant": "emphasis" },
+    { "id": "src-noz", "from": "blender_source", "to": "nozzle_exporter", "label": "60_nozzle", "variant": "default" },
+    { "id": "cut-comp", "from": "glb_cutter", "to": "gltf_compressor", "label": "raw GLBs", "variant": "emphasis" },
+    { "id": "noz-comp", "from": "nozzle_exporter", "to": "gltf_compressor", "label": "raw nozzle GLB", "variant": "default" },
+    { "id": "comp-proof", "from": "gltf_compressor", "to": "proof_gate", "label": "decoded GLBs", "variant": "security" },
+    { "id": "proof-heavy", "from": "proof_gate", "to": "heavy_glb", "label": "419K tris", "variant": "emphasis" },
+    { "id": "proof-light", "from": "proof_gate", "to": "light_glb", "label": "161K tris", "variant": "default" },
+    { "id": "proof-noz", "from": "proof_gate", "to": "nozzle_glb", "label": "58 bones", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Triangle & Draw-Call Budget",
+      "items": [
+        "Source 601K tris reduced to 419,695 (heavy) and 161,306 (light)",
+        "Merged atlases keep both models at 9 draw calls"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Integrity Checks",
+      "items": [
+        "proof.py verifies _PARTCOLOR attribute and section hierarchy",
+        "finish.py writes manifest.json with exact bounding boxes"
+      ]
+    }
+  ]
+}

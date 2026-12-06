@@ -1,0 +1,130 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Aethel-X1 Browser Runtime & Inspection Workflow",
+    "output": "docs/archify/workflow.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cognyv/antigravity-blender-to-web.git",
+      "revision": "ebdf665eec214908362939501851ae34e783c6ec"
+    }
+  },
+  "lanes": [
+    { "id": "hero", "label": "Film Hero & Audio" },
+    { "id": "loader", "label": "Asset Selection & Decode" },
+    { "id": "fallback", "label": "Low-Spec / Mobile Fallback", "variant": "exception" },
+    { "id": "inspect", "label": "Interactive 3D Inspection" }
+  ],
+  "phases": [
+    { "id": "p_hero", "label": "Launch Film", "fromCol": 0, "toCol": 0 },
+    { "id": "p_load", "label": "Device Budget", "fromCol": 1, "toCol": 2, "variant": "emphasis" },
+    { "id": "p_inspect", "label": "3D Teardown & Nozzle", "fromCol": 3, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["film_hero", "device_gate", "web_runtime", "view_modes", "teardown_scroll"],
+  "nodes": [
+    {
+      "id": "film_hero",
+      "lane": "hero",
+      "col": 0,
+      "type": "frontend",
+      "label": "Hero Test-Cell Film",
+      "sublabel": "play_1080/720.mp4 + 48kHz AAC",
+      "sources": [
+        { "path": "demo/src/main.js", "line": 40, "end_line": 56, "label": "hero media elements" }
+      ]
+    },
+    {
+      "id": "device_gate",
+      "lane": "loader",
+      "col": 1,
+      "type": "security",
+      "label": "Device Budget Gate",
+      "sublabel": "cores < 8 or RAM < 8 GB?",
+      "sources": [
+        { "path": "demo/src/main.js", "line": 290, "end_line": 302, "label": "heavy vs light select" }
+      ]
+    },
+    {
+      "id": "phone_fallback",
+      "lane": "fallback",
+      "col": 2,
+      "type": "database",
+      "label": "light.glb Fallback",
+      "sublabel": "7.04 MB, 161K tris",
+      "tag": "mobile / low-spec"
+    },
+    {
+      "id": "web_runtime",
+      "lane": "loader",
+      "col": 2,
+      "type": "backend",
+      "label": "Meshopt GLTF Loader",
+      "sublabel": "heavy.glb 19.2 MB",
+      "tag": "9 draw calls",
+      "sources": [
+        { "path": "demo/src/main.js", "line": 303, "end_line": 306, "label": "MeshoptDecoder" }
+      ]
+    },
+    {
+      "id": "view_modes",
+      "lane": "inspect",
+      "col": 3,
+      "type": "frontend",
+      "label": "4 Inspection Modes",
+      "sublabel": "Metal, Parts, Clay, Thermal",
+      "sources": [
+        { "path": "demo/src/main.js", "line": 377, "end_line": 396, "label": "setViewMode" }
+      ]
+    },
+    {
+      "id": "nozzle_rig",
+      "lane": "inspect",
+      "col": 4,
+      "type": "messagebus",
+      "label": "58-Bone Nozzle Mixer",
+      "sublabel": "nozzle_anim.glb actuation",
+      "sources": [
+        { "path": "demo/src/main.js", "line": 516, "end_line": 546, "label": "AnimationMixer" }
+      ]
+    },
+    {
+      "id": "teardown_scroll",
+      "lane": "inspect",
+      "col": 5,
+      "type": "frontend",
+      "label": "6-Section Teardown",
+      "sublabel": "scroll-driven explode",
+      "sources": [
+        { "path": "demo/src/main.js", "line": 671, "end_line": 690, "label": "updateStageFromScroll" }
+      ]
+    }
+  ],
+  "edges": [
+    { "id": "hero-to-gate", "from": "film_hero", "to": "device_gate", "label": "manifest.json", "variant": "emphasis" },
+    { "id": "gate-to-heavy", "from": "device_gate", "to": "web_runtime", "label": "desktop", "variant": "emphasis" },
+    { "id": "gate-to-light", "from": "device_gate", "to": "phone_fallback", "label": "phone/weak", "variant": "dashed", "role": "branch" },
+    { "id": "heavy-to-modes", "from": "web_runtime", "to": "view_modes", "variant": "emphasis" },
+    { "id": "light-to-modes", "from": "phone_fallback", "to": "view_modes", "variant": "dashed" },
+    { "id": "modes-to-nozzle", "from": "view_modes", "to": "nozzle_rig", "label": "aperture", "variant": "default" },
+    { "id": "modes-to-teardown", "from": "view_modes", "to": "teardown_scroll", "label": "scrollY", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Adaptive Asset Loading",
+      "items": [
+        "Desktop loads heavy.glb (419K tris, 19.2 MB) with MeshoptDecoder",
+        "Phone or <8-core/<8GB devices automatically fall back to light.glb (7.04 MB)"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Interactive Controls",
+      "items": [
+        "4 material/render modes: Metal, _PARTCOLOR Parts, Clay, and Thermal",
+        "58-bone skinned nozzle actuation + 6-section scroll teardown"
+      ]
+    }
+  ]
+}

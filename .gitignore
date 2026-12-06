@@ -5,3 +5,6 @@ dist/
 web_work/
 .runpod_key
 .archify/
+docs/archify/*.finalize*.json
+docs/archify/*.browser-check.json
+docs/archify/*.delivery.json
