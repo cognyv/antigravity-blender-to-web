@@ -1,86 +1,107 @@
-# Blender to Web
+# Antigravity Blender to Web (`antigravity-blender-to-web`)
 
-**Take a Blender model to a live web page, and keep it looking like the Blender render.**
+**Take a heavy, procedurally shaded Blender model to a live interactive WebGL showcase — and keep it looking like the Blender render.**
 
-Version 2. Version 1 was built round one small sculpture made for the browser (it is still here: `references/infinity.md`, and the runnable page in the repository's `examples/infinity-hero/`). This version adds what a film-quality model needs: the jet engine from the video went from 3.0 million triangles and Blender-only materials to a page where you drag it, recolour it and pull it apart, at 61 frames a second on a desktop graphics card.
+[![Live Showcase](https://img.shields.io/badge/Live_Showcase-Aethel--X1-00d4ff?style=for-the-badge)](https://antigravity-blender-to-web.vercel.app)
+[![Interactive Story](https://img.shields.io/badge/Archify-Story_Stage-8b5cf6?style=for-the-badge)](https://antigravity-blender-to-web.vercel.app/archify/story.html)
+[![Code Analysis Atlas](https://img.shields.io/badge/Archify-Code_Analysis_Atlas-10b981?style=for-the-badge)](https://antigravity-blender-to-web.vercel.app/archify/analysis.html)
 
-## What it does
+---
 
-- **Measures the model section by section**, so the cut is decided from numbers.
-- **Cuts only what cannot be seen**: faces nothing can reach, pieces under a millimetre and a half, over-segmented flats. The bolts stay.
-- **Bakes the real materials** (wear, grime, heat tint) into textures, so the browser shows the same pixels as the film.
-- **Keeps the model useful to a page**: one named piece per section, a colour stored for every part, shadows baked into the vertices, compressed with meshopt, and a manifest the page reads.
-- **Proves it**: the original and the web version side by side, same camera, same light, before a page is built on it.
-- **Gives the page builder the patterns that worked**: a film hero that starts on the frame before the action, a still that dissolves into live 3D from the same camera, view modes that do not stutter, a teardown, and a phone fallback.
-- **Lists the mistakes we made**, so you can skip them.
+## Live Aethel-X1 Showcase
 
-It is a workflow with scripts, not a one-click converter. Fire, smoke and ray-traced bounce light do not exist in live 3D; film carries those.
+- **3D Jet Engine Showcase:** https://antigravity-blender-to-web.vercel.app/
+- **Interactive Archify Story Stage:** https://antigravity-blender-to-web.vercel.app/archify/story.html
+- **Archify Code Analysis Atlas:** https://antigravity-blender-to-web.vercel.app/archify/analysis.html
 
-## What to install
+### Aethel-X1 Shipped Metrics
 
-| | |
+| Variant / Asset | Triangles | Draw Calls | Bundle Size | Notes |
+|---|---:|---:|---:|---|
+| **Blender Source** | 601K+ | — | `.blend` | Procedural shaders, 6 sections |
+| **`heavy.glb` (Desktop)** | 419,695 | 9 | 19.2 MB (18.30 MiB) | Meshopt + WebP + `_PARTCOLOR` + AO (`COLOR_0`) |
+| **`light.glb` (Mobile / Low-Spec)** | 161,306 | 9 | 7.04 MiB | Automatic fallback when `< 8` cores or `< 8 GB` RAM |
+| **`nozzle_anim.glb`** | — | — | 4.52 MiB | 58-bone skinned 18-petal variable nozzle |
+| **Hero Film (`play_1080.mp4` / `play_720.mp4`)** | — | — | 11.83 MB / 3.90 MB | 48 kHz stereo test-cell AAC soundtrack |
+
+---
+
+## Pipeline Story Choreography (Archify)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/archify/story-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/archify/story-light.svg">
+  <img alt="antigravity-blender-to-web Pipeline Story Choreography" src="docs/archify/story-light.svg">
+</picture>
+
+> Interactive version with step scrubbing and source code excerpts: **[Open Story Stage](https://antigravity-blender-to-web.vercel.app/archify/story.html)**
+
+---
+
+## Code Analysis Atlas (Archify)
+
+[![Archify Code Analysis Atlas](docs/archify/particle-tree-dark.png)](https://antigravity-blender-to-web.vercel.app/archify/analysis.html)
+
+> Explore the interactive module coupling map, cyclomatic complexity distribution, and findings: **[Open Code Analysis Atlas](https://antigravity-blender-to-web.vercel.app/archify/analysis.html)**
+
+---
+
+## What It Does
+
+- **Measures the model section by section**, so triangle budgets are decided from numbers (`scripts/measure_sections.py`).
+- **Cuts only what cannot be seen**: ray-culls hidden faces, removes loose sub-1.5 mm debris, and preserves bolts and silhouettes (`scripts/build_web_glb.py`).
+- **Bakes Principled PBR + AO** into textures and `COLOR_0`, tags every source part with `_PARTCOLOR`, and compresses with Meshopt + WebP (`scripts/gltf_tools.mjs`, `scripts/finish.py`).
+- **Exports skinned mechanisms & test-cell audio**: 58-bone skinned nozzle (`scripts/build_nozzle_anim.py`) and deterministic 48 kHz stereo audio (`scripts/make_sound.py`).
+- **Proves the export**: re-imports decoded GLBs into a fresh Blender scene and renders side-by-side comparisons (`scripts/proof.py`).
+- **Adaptive Three.js showcase (`demo/`)**: 1080p/720p hero film, 4 inspection modes (`Metal`, `Parts`, `Clay`, `Thermal`), 58-bone nozzle mixer, 6-section scroll teardown, and automatic `light.glb` fallback.
+
+---
+
+## Quickstart
+
+### Prerequisites
+
+| Tool | Requirement |
 |---|---|
-| [Claude Code](https://claude.com/claude-code) | or another coding agent that reads skills |
-| [Blender](https://www.blender.org/download/) 5.x | written and tested on 5.2.1. Baking uses Cycles on your GPU if it has one |
-| [Node.js](https://nodejs.org/) 20 or newer | for the glTF tools and the page |
-| Python 3.10 or newer, with Pillow | `pip install pillow` |
-| ffmpeg | to cut the hero film and stills |
+| [Blender](https://www.blender.org/download/) | 5.x (Cycles GPU recommended for baking) |
+| [Node.js](https://nodejs.org/) | 20+ (for `gltf_tools.mjs` and `demo/`) |
+| Python | 3.10+ with `pillow`, `numpy`, `scipy` |
+| `ffmpeg` | For hero film & poster extraction |
 
-**Install the skill:** from the repository root run `python install.py` (or copy this `blender-to-web` folder into `~/.claude/skills/` or your project's `.claude/skills/`), then once:
+### Install Skill Dependencies
 
-```
-cd ~/.claude/skills/blender-to-web/scripts
+```bash
+cd scripts
 npm install
 ```
 
-If Blender is not on PATH, set the `BLENDER` environment variable to the full path of the Blender executable.
+### Run the Aethel-X1 Demo Locally
 
-## The first prompt to type
-
-```
-Use the blender-to-web skill.
-
-Model: ./out/model.blend, built for film: a detailed espresso machine with procedural steel materials.
-Page: a launch page for a fictional coffee company. Visitors should watch the film, then play with the machine.
-Bar: as close to the Blender render as a browser gets on a desktop with a real graphics card. Phones get film and stills.
-
-First measure the model by section and show me the numbers. Then show me three mockups of the page and wait for my
-pick. Then cut the model down holding the look, and show me the original and the web version side by side from the
-same camera before any page is built on it. Tell me plainly what is lost. Publish nothing.
+```bash
+cd demo
+npm install
+npm run dev
 ```
 
-## Or run the scripts yourself
+### Run the Cut-Down Pipeline on Your Own `.blend`
 
-```
+```bash
 blender -b model.blend --factory-startup -P scripts/measure_sections.py -- measure.json
-# copy web.example.json to web.json beside your model, and set the collections and triangle budgets from what you measured
+# Copy web.example.json to web.json beside your model and set collections + triangle budgets
 blender -b model.blend --factory-startup -P scripts/build_web_glb.py -- web.json --tag heavy
 blender -b model.blend --factory-startup -P scripts/build_web_glb.py -- web.json --tag light --scale 0.3 --px 1024 --normals 0
 python scripts/finish.py web.json --source model.blend
 ```
 
-`scripts/` here means the skill's own `scripts` folder, where you ran `npm install` (give full paths to it and to your files). You get `web_out/heavy.glb`, `web_out/light.glb`, `web_out/manifest.json` and `web_out/compare_*.jpg` (original | heavy | light). `example/` shows the result on a small test object.
+---
 
-## What is in here
+## Repository Structure
 
-| | |
+| Path | Purpose |
 |---|---|
-| `SKILL.md` | the checklist and the routes. The agent reads this |
-| `references/workflow.md` | choosing the route; the build sequence |
-| `references/heavy-model.md` | the cut-down path step by step, with measured numbers |
-| `references/page-patterns.md` | the hero, the dissolve, view modes, teardown, lighting, with code |
-| `references/mistakes.md` | what went wrong for us and what to do instead |
-| `references/prompts.md` | briefs for the model builder and the page builder |
-| `scripts/` | measure, cut and bake, compress, prove, and read the hero camera |
-| `web.example.json` | the contract between model and page |
-| `example/` | the scripts' output on a toy model |
-
-## Honest limits
-
-- **Measured on one machine**: Windows, an RTX 5090, Chrome. The 61 fps figure is that desktop. Laptops with built-in graphics get the light file; phones get no 3D.
-- **The heavy file is large** (ours was 77 MB). Fine on your own machine and for a demo. For a public page plan to halve it.
-- **The scripts ship a static model.** Moving parts (a rig baked to bones and a clip) are described in `references/heavy-model.md`; the code for ours was specific to that nozzle and is not included.
-- **Baked colour drifts a little**: pale brass, blotchier heat tint, fine streaks lost.
-- **Only solid, Principled-shaded surfaces come through.** Glass, glow and mixed shaders are flagged with a warning, not converted.
-- **Packaged scripts were run end to end on a small test model.** The engine numbers come from the build these scripts were generalised from.
-- **No page template is included.** The patterns and briefs are; the page is yours to design.
+| `SKILL.md` / `AGENTS.md` | Agent skill instructions and checklist |
+| `scripts/` | Blender cut-down, 58-bone nozzle export, 48 kHz audio synth, Meshopt/WebP tools, and fresh-import proof |
+| `references/` | Workflow, heavy-model guide, page patterns, mistakes, and prompts |
+| `demo/` | Vite + Three.js Aethel-X1 showcase (deployed to Vercel) |
+| `docs/archify/` | Source-backed Archify diagrams, Story Choreography SVGs, and Atlas preview |
+| `web.example.json` | Contract between the Blender pipeline and web runtime |
