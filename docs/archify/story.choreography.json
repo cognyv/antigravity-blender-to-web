@@ -54,8 +54,8 @@
       "focus": { "nodes": ["gltf_compressor", "proof_gate", "heavy_glb", "light_glb", "nozzle_glb"], "area": "left" },
       "trace": { "edges": ["comp-proof", "proof-heavy", "proof-light", "proof-noz"], "action": "parallel" },
       "metrics": [
-        { "node": "heavy_glb", "label": "Draw Calls", "before": "raw meshes", "after": "9 draw calls", "tone": "accent" },
-        { "node": "heavy_glb", "label": "Desktop Bundle", "before": "601K tris", "after": "19.2 MB", "tone": "neutral" }
+        { "node": "gltf_compressor", "label": "Draw Calls", "before": "254 objs", "after": "9 draw calls", "tone": "accent" },
+        { "node": "proof_gate", "label": "Desktop Bundle", "before": "601K tris", "after": "19.2 MB", "tone": "neutral" }
       ],
       "detail": {
         "nodes": ["gltf_compressor"],
@@ -70,8 +70,8 @@
       "transition": {
         "from": "flow",
         "shared": [
-          { "id": "heavy_glb", "targetId": "web_runtime", "subtitle": "heavy.glb 19.2 MB" },
-          { "id": "light_glb", "targetId": "phone_fallback", "subtitle": "7.04 MB, 161K tris" }
+          { "id": "heavy_glb", "targetId": "web_runtime", "label": "Meshopt GLTF Loader", "subtitle": "heavy.glb 19.2 MB" },
+          { "id": "light_glb", "targetId": "phone_fallback", "label": "light.glb Fallback", "subtitle": "7.04 MB, 161K tris" }
         ]
       },
       "title": "4. Adaptive Browser Selection & Fallback",
