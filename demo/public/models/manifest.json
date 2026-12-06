@@ -1,0 +1,1032 @@
+{
+ "what": "Web GLBs cut from a Blender model by build_web_glb.py and finish.py.",
+ "compression": {
+  "method": "meshopt (EXT_meshopt_compression with KHR_mesh_quantization)",
+  "three": "import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'; gltfLoader.setMeshoptDecoder(MeshoptDecoder)",
+  "textures": "WebP inside the GLB (EXT_texture_webp). Base colour is sRGB. The second texture is roughness in green and metallic in blue."
+ },
+ "space": "glTF, Y up, metres. Blender (x, y, z) becomes glTF (x, z, -y).",
+ "vertex_colours": "COLOR_0 is baked ambient occlusion only (grey, lifted so nothing is black). three's GLTFLoader multiplies it into the base colour; apply it once, not twice.",
+ "partcolor": "Custom attribute _PARTCOLOR (vec3, linear RGB): one colour per part of the source model. In three it is geometry.attributes._partcolor.",
+ "order": "sections_in_order (and each section node's extras.order) is the page order. The exporter writes the root's children alphabetically: never rely on child order.",
+ "nodes": "Move, hide and recolour the SECTION nodes by name. The mesh under each one may carry a small transform of its own after compression: leave it alone.",
+ "root": "AETHEL_X1_WEB",
+ "sections_in_order": [
+  "internals",
+  "core",
+  "frame",
+  "systems",
+  "tubes",
+  "nozzle"
+ ],
+ "files": {
+  "heavy.glb": {
+   "bytes": 19191052,
+   "triangles": 419695,
+   "draw_calls": 9,
+   "materials": [
+    {
+     "name": "core",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "frame",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "internals",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_scorch__nozzle",
+     "emissive": [
+      1,
+      0.3499999940395355,
+      0.07999999821186066
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_petals",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_scorch",
+     "emissive": [
+      1,
+      0.3499999940395355,
+      0.07999999821186066
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "systems",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "tubes",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    }
+   ],
+   "textures": [
+    {
+     "name": "core_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 65080
+    },
+    {
+     "name": "core_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 483152
+    },
+    {
+     "name": "core_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 572452
+    },
+    {
+     "name": "frame_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 171136
+    },
+    {
+     "name": "frame_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 574040
+    },
+    {
+     "name": "frame_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 428782
+    },
+    {
+     "name": "internals_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 110094
+    },
+    {
+     "name": "internals_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 348490
+    },
+    {
+     "name": "internals_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 315910
+    },
+    {
+     "name": "nozzle_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 126260
+    },
+    {
+     "name": "nozzle_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 399766
+    },
+    {
+     "name": "nozzle_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 460854
+    },
+    {
+     "name": "nozzle_petals_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 27402
+    },
+    {
+     "name": "nozzle_petals_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 428052
+    },
+    {
+     "name": "nozzle_petals_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 310828
+    },
+    {
+     "name": "systems_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 129076
+    },
+    {
+     "name": "systems_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 542596
+    },
+    {
+     "name": "systems_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 512270
+    },
+    {
+     "name": "tubes_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 313330
+    },
+    {
+     "name": "tubes_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 685464
+    },
+    {
+     "name": "tubes_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 822004
+    }
+   ],
+   "texture_bytes": 7827038,
+   "attributes": [
+    "_PARTCOLOR",
+    "NORMAL",
+    "TANGENT",
+    "POSITION",
+    "TEXCOORD_0",
+    "COLOR_0"
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+   ],
+   "animations": [],
+   "skins": 0,
+   "bbox_min": [
+    0,
+    -0.6545,
+    -0.5531
+   ],
+   "bbox_max": [
+    3.6048,
+    1.358,
+    0.5491
+   ],
+   "root_children": [
+    "core",
+    "frame",
+    "internals",
+    "nozzle",
+    "systems",
+    "tubes"
+   ],
+   "sections": {
+    "internals": {
+     "triangles": 83539,
+     "draw_calls": 1,
+     "materials": [
+      "internals"
+     ],
+     "extras": {
+      "order": 0,
+      "parts": 99
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 96,
+     "bbox_min": [
+      0.06,
+      -0.4388,
+      -0.4388
+     ],
+     "bbox_max": [
+      2.74,
+      0.4388,
+      0.4388
+     ],
+     "centre": [
+      1.4,
+      0,
+      0
+     ],
+     "source_triangles": 108864,
+     "source_objects": 99,
+     "hidden_faces_culled": 8921,
+     "decimated": false
+    },
+    "core": {
+     "triangles": 79270,
+     "draw_calls": 1,
+     "materials": [
+      "core"
+     ],
+     "extras": {
+      "order": 1,
+      "parts": 44
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 44,
+     "bbox_min": [
+      0,
+      -0.5381,
+      -0.5381
+     ],
+     "bbox_max": [
+      2.74,
+      0.5381,
+      0.5381
+     ],
+     "centre": [
+      1.37,
+      0,
+      0
+     ],
+     "source_triangles": 100444,
+     "source_objects": 44,
+     "hidden_faces_culled": 20540,
+     "decimated": false
+    },
+    "frame": {
+     "triangles": 31938,
+     "draw_calls": 1,
+     "materials": [
+      "frame"
+     ],
+     "extras": {
+      "order": 2,
+      "parts": 21
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 20,
+     "bbox_min": [
+      0.454,
+      0.495,
+      -0.327
+     ],
+     "bbox_max": [
+      2.486,
+      1.358,
+      0.327
+     ],
+     "centre": [
+      1.47,
+      0.9265,
+      0
+     ],
+     "source_triangles": 49440,
+     "source_objects": 21,
+     "hidden_faces_culled": 16436,
+     "decimated": false
+    },
+    "systems": {
+     "triangles": 28958,
+     "draw_calls": 1,
+     "materials": [
+      "systems"
+     ],
+     "extras": {
+      "order": 3,
+      "parts": 17
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 17,
+     "bbox_min": [
+      0.602,
+      -0.6545,
+      -0.3346
+     ],
+     "bbox_max": [
+      1.899,
+      -0.436,
+      0.3015
+     ],
+     "centre": [
+      1.2505,
+      -0.5452,
+      -0.0166
+     ],
+     "source_triangles": 48344,
+     "source_objects": 17,
+     "hidden_faces_culled": 19238,
+     "decimated": false
+    },
+    "tubes": {
+     "triangles": 112118,
+     "draw_calls": 1,
+     "materials": [
+      "tubes"
+     ],
+     "extras": {
+      "order": 4,
+      "parts": 9
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 9,
+     "bbox_min": [
+      0.5432,
+      -0.5481,
+      -0.5531
+     ],
+     "bbox_max": [
+      2.75,
+      0.4988,
+      0.5491
+     ],
+     "centre": [
+      1.6466,
+      -0.0246,
+      -0.002
+     ],
+     "source_triangles": 158724,
+     "source_objects": 9,
+     "hidden_faces_culled": 28834,
+     "decimated": false
+    },
+    "nozzle": {
+     "triangles": 83872,
+     "draw_calls": 4,
+     "materials": [
+      "nozzle",
+      "nozzle_scorch__nozzle",
+      "nozzle_petals",
+      "nozzle_scorch"
+     ],
+     "extras": {
+      "order": 5,
+      "parts": 69
+     },
+     "partcolor_primitives": 4,
+     "partcolor_distinct": 68,
+     "bbox_min": [
+      2.74,
+      -0.4908,
+      -0.5408
+     ],
+     "bbox_max": [
+      3.6048,
+      0.4908,
+      0.5408
+     ],
+     "centre": [
+      3.1724,
+      0,
+      0
+     ],
+     "source_triangles": 135696,
+     "source_objects": 69,
+     "hidden_faces_culled": 51320,
+     "decimated": false
+    }
+   },
+   "warnings": [],
+   "bytes_uncompressed": 105075856,
+   "source_triangles": 601512,
+   "fresh_import": {
+    "triangles": 419695,
+    "draw_calls": 9,
+    "hierarchy": {
+     "AETHEL_X1_WEB": [
+      "core",
+      "frame",
+      "internals",
+      "nozzle",
+      "systems",
+      "tubes"
+     ]
+    }
+   }
+  },
+  "light.glb": {
+   "bytes": 7385648,
+   "triangles": 161306,
+   "draw_calls": 9,
+   "materials": [
+    {
+     "name": "core",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "frame",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "internals",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_scorch__nozzle",
+     "emissive": [
+      1,
+      0.3499999940395355,
+      0.07999999821186066
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_petals",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_scorch",
+     "emissive": [
+      1,
+      0.3499999940395355,
+      0.07999999821186066
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "systems",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "tubes",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    }
+   ],
+   "textures": [
+    {
+     "name": "core_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 206924
+    },
+    {
+     "name": "core_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 261956
+    },
+    {
+     "name": "frame_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 190584
+    },
+    {
+     "name": "frame_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 193698
+    },
+    {
+     "name": "internals_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 190094
+    },
+    {
+     "name": "internals_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 217524
+    },
+    {
+     "name": "nozzle_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 173064
+    },
+    {
+     "name": "nozzle_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 244174
+    },
+    {
+     "name": "nozzle_petals_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 154586
+    },
+    {
+     "name": "nozzle_petals_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 160584
+    },
+    {
+     "name": "systems_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 196278
+    },
+    {
+     "name": "systems_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 225628
+    },
+    {
+     "name": "tubes_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 291104
+    },
+    {
+     "name": "tubes_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 365622
+    }
+   ],
+   "texture_bytes": 3071820,
+   "attributes": [
+    "_PARTCOLOR",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "COLOR_0"
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+   ],
+   "animations": [],
+   "skins": 0,
+   "bbox_min": [
+    -0.0001,
+    -0.6545,
+    -0.5529
+   ],
+   "bbox_max": [
+    3.6047,
+    1.358,
+    0.5489
+   ],
+   "root_children": [
+    "core",
+    "frame",
+    "internals",
+    "nozzle",
+    "systems",
+    "tubes"
+   ],
+   "sections": {
+    "internals": {
+     "triangles": 28936,
+     "draw_calls": 1,
+     "materials": [
+      "internals"
+     ],
+     "extras": {
+      "order": 0,
+      "parts": 99
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 96,
+     "bbox_min": [
+      0.0597,
+      -0.4387,
+      -0.4387
+     ],
+     "bbox_max": [
+      2.74,
+      0.4387,
+      0.4387
+     ],
+     "centre": [
+      1.3998,
+      0,
+      0
+     ],
+     "source_triangles": 108864,
+     "source_objects": 99,
+     "hidden_faces_culled": 6177,
+     "decimated": true
+    },
+    "core": {
+     "triangles": 27106,
+     "draw_calls": 1,
+     "materials": [
+      "core"
+     ],
+     "extras": {
+      "order": 1,
+      "parts": 44
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 44,
+     "bbox_min": [
+      -0.0001,
+      -0.5377,
+      -0.5377
+     ],
+     "bbox_max": [
+      2.74,
+      0.5377,
+      0.5377
+     ],
+     "centre": [
+      1.37,
+      0,
+      0
+     ],
+     "source_triangles": 100444,
+     "source_objects": 44,
+     "hidden_faces_culled": 14459,
+     "decimated": true
+    },
+    "frame": {
+     "triangles": 13499,
+     "draw_calls": 1,
+     "materials": [
+      "frame"
+     ],
+     "extras": {
+      "order": 2,
+      "parts": 21
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 20,
+     "bbox_min": [
+      0.4546,
+      0.495,
+      -0.3277
+     ],
+     "bbox_max": [
+      2.486,
+      1.358,
+      0.3402
+     ],
+     "centre": [
+      1.4703,
+      0.9265,
+      0.0062
+     ],
+     "source_triangles": 49440,
+     "source_objects": 21,
+     "hidden_faces_culled": 12287,
+     "decimated": true
+    },
+    "systems": {
+     "triangles": 13190,
+     "draw_calls": 1,
+     "materials": [
+      "systems"
+     ],
+     "extras": {
+      "order": 3,
+      "parts": 17
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 17,
+     "bbox_min": [
+      0.602,
+      -0.6545,
+      -0.3347
+     ],
+     "bbox_max": [
+      1.8989,
+      -0.436,
+      0.3016
+     ],
+     "centre": [
+      1.2504,
+      -0.5453,
+      -0.0166
+     ],
+     "source_triangles": 48344,
+     "source_objects": 17,
+     "hidden_faces_culled": 14137,
+     "decimated": true
+    },
+    "tubes": {
+     "triangles": 41991,
+     "draw_calls": 1,
+     "materials": [
+      "tubes"
+     ],
+     "extras": {
+      "order": 4,
+      "parts": 9
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 9,
+     "bbox_min": [
+      0.5432,
+      -0.5481,
+      -0.5529
+     ],
+     "bbox_max": [
+      2.75,
+      0.4989,
+      0.5489
+     ],
+     "centre": [
+      1.6466,
+      -0.0246,
+      -0.002
+     ],
+     "source_triangles": 158724,
+     "source_objects": 9,
+     "hidden_faces_culled": 21386,
+     "decimated": true
+    },
+    "nozzle": {
+     "triangles": 36584,
+     "draw_calls": 4,
+     "materials": [
+      "nozzle",
+      "nozzle_scorch__nozzle",
+      "nozzle_petals",
+      "nozzle_scorch"
+     ],
+     "extras": {
+      "order": 5,
+      "parts": 69
+     },
+     "partcolor_primitives": 4,
+     "partcolor_distinct": 68,
+     "bbox_min": [
+      2.74,
+      -0.4907,
+      -0.5407
+     ],
+     "bbox_max": [
+      3.6047,
+      0.4907,
+      0.5407
+     ],
+     "centre": [
+      3.1724,
+      0,
+      0
+     ],
+     "source_triangles": 135696,
+     "source_objects": 69,
+     "hidden_faces_culled": 34918,
+     "decimated": true
+    }
+   },
+   "warnings": [],
+   "bytes_uncompressed": 23483716,
+   "source_triangles": 601512,
+   "fresh_import": {
+    "triangles": 161306,
+    "draw_calls": 9,
+    "hierarchy": {
+     "AETHEL_X1_WEB": [
+      "core",
+      "frame",
+      "internals",
+      "nozzle",
+      "systems",
+      "tubes"
+     ]
+    }
+   }
+  }
+ }
+}

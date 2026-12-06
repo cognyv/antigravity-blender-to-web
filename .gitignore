@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env*
+*.blend
+web_work/
+.runpod_key
+.archify/

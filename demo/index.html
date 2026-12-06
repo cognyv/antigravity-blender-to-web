@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHEL-X1 — Military Afterburning Turbofan | Aethel Propulsion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <!-- Fixed Aerospace Lab Navigation -->
+  <header id="topbar" class="topbar">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>AETHEL PROPULSION</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#hero" data-nav="hero" class="active">Test Fire</a>
+        <a href="#live" data-nav="live">Live 3D</a>
+        <a href="#teardown" data-nav="teardown">Teardown</a>
+        <a href="#specs" data-nav="specs">Specs</a>
+      </nav>
+      <div class="topbar-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="sys-status">CELL-04 // READY</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Edge Section Progress Rail (Desktop) -->
+  <aside id="scroll-rail" class="scroll-rail" aria-label="Section Navigation">
+    <a href="#hero" data-rail="hero" class="rail-item active"><span class="rail-idx">00</span><span class="rail-lbl">HERO</span></a>
+    <a href="#live" data-rail="live" class="rail-item"><span class="rail-idx">01</span><span class="rail-lbl">LIVE 3D</span></a>
+    <a href="#teardown" data-rail="teardown" class="rail-item"><span class="rail-idx">02</span><span class="rail-lbl">TEARDOWN</span></a>
+    <a href="#specs" data-rail="specs" class="rail-item"><span class="rail-idx">03</span><span class="rail-lbl">SPECS</span></a>
+  </aside>
+
+  <!-- Pinned Stage (Hero Film/Still + Shared 3D Canvas) -->
+  <div id="stage-wrap" class="stage-wrap">
+    <div id="stage" class="stage">
+      <!-- WebGL Canvas (Desktop only) -->
+      <canvas id="gl-canvas" class="gl-canvas" aria-label="Interactive Aethel-X1 3D Engine"></canvas>
+
+      <!-- Hero Still / Atmospheric Dust / Film Layer -->
+      <div id="hero-media" class="hero-media">
+        <img id="poster-pre" class="hero-still" src="/media/poster_pre.jpg" alt="Aethel-X1 afterburning turbofan in test cell prior to ignition" />
+        <canvas id="dust-canvas" class="dust-canvas" aria-hidden="true"></canvas>
+        <video id="hero-video" class="hero-video hidden" playsinline preload="none"></video>
+        <img id="poster-after" class="hero-still hidden" src="/media/poster_after.jpg" alt="Aethel-X1 afterburner cooldown" />
+      </div>
+
+      <!-- Subtle Vignette, Lab Grid & Corner Reticles -->
+      <div class="stage-grid" aria-hidden="true"></div>
+      <div class="reticles" aria-hidden="true">
+        <span class="ret ret-tl"></span><span class="ret ret-tr"></span>
+        <span class="ret ret-bl"></span><span class="ret ret-br"></span>
+      </div>
+      <div id="ignite-flash" class="ignite-flash" aria-hidden="true"></div>
+
+      <!-- Floating 3D Projected Section Labels (Teardown only) -->
+      <div id="labels-layer" class="labels-layer hidden"></div>
+
+      <!-- Thin Model Load Progress -->
+      <div id="load-bar-wrap" class="load-bar-wrap hidden" aria-hidden="true">
+        <div id="load-bar" class="load-bar"></div>
+      </div>
+
+      <!-- Hero Copy Overlay -->
+      <div id="hero-overlay" class="hero-overlay">
+        <div class="hero-copy">
+          <p class="eyebrow">SYS_REF: X1-TEST-04 // FICTIONAL PROPULSION DEMONSTRATOR</p>
+          <h1>AETHEL-X1</h1>
+          <p class="subtitle">
+            Modular Afterburning Military Turbofan. 3.60 m length, 28-blade titanium fan, 18-petal convergent-divergent nozzle.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-ignite" class="btn-primary" type="button">
+              <span>IGNITE TEST FIRE</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a href="#live" class="btn-ghost">INSPECT LIVE 3D</a>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry" aria-label="Test Cell Telemetry">
+          <div class="tele-row"><span>STATE</span><strong id="tele-state">PRE-IGNITION (T-0.375s)</strong></div>
+          <div class="tele-row"><span>NOZZLE</span><strong>18 PETAL / 6 ACTUATOR</strong></div>
+          <div class="tele-row"><span>FAN STAGE</span><strong>28 BLADES // 0.88 m BORE</strong></div>
+          <div class="tele-row"><span>TEST CELL</span><strong>1080p24 // 528 FRAMES</strong></div>
+        </aside>
+      </div>
+
+      <!-- Active Film Controls (Hero only) -->
+      <div id="film-controls" class="film-controls hidden" inert>
+        <div class="film-meta">
+          <span class="film-badge" id="film-phase-badge">TEST FIRE ACTIVE // T+0.00s</span>
+          <div class="film-progress-track"><div id="film-progress" class="film-progress-fill"></div></div>
+        </div>
+        <div class="film-btn-group">
+          <button id="btn-mute" class="btn-ctrl" type="button">MUTE (M)</button>
+          <button id="btn-stop" class="btn-ctrl" type="button">STOP (ESC)</button>
+        </div>
+      </div>
+
+      <!-- Post-Film End Controls (Hero only) -->
+      <div id="after-controls" class="after-controls hidden" inert>
+        <button id="btn-again" class="btn-primary" type="button">PLAY AGAIN</button>
+        <a href="#live" class="btn-ghost">SCROLL TO LIVE 3D &darr;</a>
+      </div>
+
+      <!-- Live 3D HUD (Visible during #live and #teardown) -->
+      <div id="live-hud" class="live-hud hidden">
+        <div class="hud-top-left">
+          <span class="hud-tag" id="hud-mode-tag">LIVE 3D // METAL</span>
+          <span class="hud-sub" id="hud-budget-tag">LOADING MODEL...</span>
+          <span class="hud-cam" id="hud-cam-tag">YAW -35° · PITCH +10° · DIST 4.6m</span>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="view-modes" role="group" aria-label="View Modes">
+            <button class="mode-btn active" data-mode="metal" type="button">Metal</button>
+            <button class="mode-btn" data-mode="section" type="button">Section</button>
+            <button class="mode-btn" data-mode="blueprint" type="button">Blueprint</button>
+            <button class="mode-btn hidden" id="btn-mode-part" data-mode="part" type="button">By Part</button>
+            <span class="mode-sep" aria-hidden="true"></span>
+            <button class="mode-btn" id="btn-thermal" type="button" title="Toggle post-burn nozzle liner thermal glow">Thermal Liner</button>
+            <button class="mode-btn" id="btn-zoom-in" type="button" aria-label="Zoom In">+</button>
+            <button class="mode-btn" id="btn-zoom-out" type="button" aria-label="Zoom Out">&minus;</button>
+            <button class="mode-btn" id="btn-reset-cam" type="button">Reset View</button>
+          </div>
+          <div class="nozzle-bar hidden" id="nozzle-bar" role="group" aria-label="Nozzle Actuation">
+            <button class="mode-btn" id="btn-nozzle-toggle" type="button">NOZZLE: OPEN</button>
+            <label class="nozzle-slider-wrap">
+              <span>APERTURE</span>
+              <input id="nozzle-range" type="range" min="0" max="100" value="0" />
+            </label>
+            <button class="mode-btn" id="btn-nozzle-cycle" type="button">DRY CYCLE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teardown HUD (Visible during #teardown) -->
+      <div id="teardown-hud" class="teardown-hud hidden">
+        <div class="teardown-controls">
+          <button id="btn-explode" class="btn-primary btn-sm" type="button">EXPLODE SECTIONS</button>
+          <label class="explode-slider-wrap">
+            <span>AXIAL SEPARATION</span>
+            <input id="explode-range" type="range" min="0" max="100" value="0" />
+          </label>
+        </div>
+        <div id="section-pills" class="section-pills" role="group" aria-label="Engine Sections"></div>
+        <div id="section-card" class="section-card hidden">
+          <div class="card-head">
+            <span id="card-badge" class="card-badge">SECTION</span>
+            <button id="card-close" class="card-close" type="button" aria-label="Close">&times;</button>
+          </div>
+          <h3 id="card-title">Core</h3>
+          <p id="card-desc"></p>
+          <dl class="card-stats">
+            <div><dt>TRIANGLES</dt><dd id="card-tris">—</dd></div>
+            <div><dt>PARTS</dt><dd id="card-parts">—</dd></div>
+            <div><dt>AXIAL SPAN</dt><dd id="card-span">—</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Phone / No-WebGL Fallback Notice -->
+      <div id="fallback-banner" class="fallback-banner hidden">
+        <span>MOBILE / LOW-POWER MODE: FILM &amp; STILLS ACTIVE (3D SKIPPED)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Sections -->
+  <main>
+    <section id="hero" class="scroll-section scroll-hero" aria-label="Hero"></section>
+
+    <section id="live" class="scroll-section scroll-live" aria-label="Live 3D Inspection">
+      <div class="scroll-callout" id="callout-live">
+        <p class="eyebrow">01 // CAMERA-MATCHED LIVE INSPECTION</p>
+        <h2>From Test-Cell Still to Real-Time WebGL</h2>
+        <p>
+          Same frame-195 camera lens and viewpoint. Drag to orbit, use +/&minus; to zoom, and switch between baked PBR
+          metal, colour-coded assemblies, blueprint clay, and per-part attribution.
+        </p>
+      </div>
+    </section>
+
+    <section id="teardown" class="scroll-section scroll-teardown" aria-label="Six-Section Axial Teardown">
+      <div class="scroll-callout" id="callout-teardown">
+        <p class="eyebrow">02 // MODULAR ARCHITECTURE</p>
+        <h2>Six-Section Axial Teardown</h2>
+        <p>
+          Separate all six assemblies end-to-end along the +X thrust axis with zero geometric overlap. Click any section
+          in 3D or below to inspect its triangle budget and part count from the live manifest.
+        </p>
+      </div>
+    </section>
+
+    <!-- Phone / No-WebGL Static Gallery (Hidden on Desktop WebGL) -->
+    <section id="mobile-gallery" class="mobile-gallery hidden" aria-label="Static Inspection Gallery">
+      <div class="container">
+        <p class="eyebrow">STATIC INSPECTION GALLERY</p>
+        <h2>Aethel-X1 Cold &amp; Test-Fire Views</h2>
+        <div class="mobile-cards">
+          <figure><img src="/media/poster_wide.jpg" alt="Wide cold engine view" /><figcaption>Wide Profile — Overhead Test Cradle</figcaption></figure>
+          <figure><img src="/media/poster_pre.jpg" alt="Pre-ignition nozzle view" /><figcaption>Frame 195 — Pre-Ignition Nozzle Squeeze</figcaption></figure>
+          <figure><img src="/media/poster_after.jpg" alt="Cooldown view" /><figcaption>Frame 528 — Post-Burn Cooldown</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Telemetry & Engineering Specs -->
+    <section id="specs" class="specs-section">
+      <div class="container">
+        <div class="specs-header">
+          <div>
+            <p class="eyebrow">03 // ENGINEERING SPECIFICATION &amp; ASSET TELEMETRY</p>
+            <h2>Aethel-X1 Technical Monograph</h2>
+          </div>
+          <p class="specs-note">
+            Aethel Propulsion is a fictional aerospace demonstrator. Geometry counts and dimensions below are read
+            directly from the build manifest and parametric source specification.
+          </p>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-panel">
+            <h3>PROPULSION ARCHITECTURE</h3>
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Overall Length</th><td>3.60 m (intake x = 0.00 to nozzle x = 3.60)</td></tr>
+                <tr><th>Fan Bore Diameter</th><td>0.880 m (28 blades, 4 mm tip clearance)</td></tr>
+                <tr><th>Core / Afterburner</th><td>Titanium fan, split-case HP, 3-ring flameholder</td></tr>
+                <tr><th>Exhaust Nozzle</th><td>18 outer petals, 18 inner flaps, 6 actuators</td></tr>
+                <tr><th>Mount Interface</th><td>Overhead twin-pylon I-beam gantry cradle</td></tr>
+                <tr><th>Test-Fire Sequence</th><td>22.0 s @ 24 fps (528 frames, 1920x1080)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-panel">
+            <h3>WEBGL ASSET BUDGET (LIVE MANIFEST)</h3>
+            <table class="spec-table">
+              <tbody id="manifest-table-body">
+                <tr><th>Source Geometry</th><td>601,512 triangles across 6 sections</td></tr>
+                <tr><th>Heavy Web GLB</th><td id="spec-heavy">419,695 triangles (19.19 MB, 9 draw calls)</td></tr>
+                <tr><th>Light Web GLB</th><td id="spec-light">161,306 triangles (7.39 MB, 9 draw calls)</td></tr>
+                <tr><th>Textures &amp; AO</th><td>WebP PBR + baked vertex AO (COLOR_0) + _PARTCOLOR</td></tr>
+                <tr><th>Film vs. Live 3D</th><td>Mach-diamond plume &amp; volumetric haze live in film; PBR metal &amp; teardown live in WebGL</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>AETHEL PROPULSION // FICTIONAL AEROSPACE DEMONSTRATOR</span>
+      <span>BUILT WITH BLENDER 5.2.1 + THREE.JS + MESHOPT</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
